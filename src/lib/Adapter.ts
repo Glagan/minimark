@@ -1,8 +1,7 @@
 import { tags, type TagToken } from './Tags.js';
 
 export type Node = { childs?: Node[]; attributes?: Record<string, unknown> } & (
-	| { tag: string; classes?: string; title?: string; textContent?: string }
-	| { textContent: string }
+	{ tag: string; classes?: string; title?: string; textContent?: string } | { textContent: string }
 );
 
 type ParsingNode = string | { tag: TagToken; textContent?: string; childs?: ParsingNode[] };
@@ -50,7 +49,7 @@ function transformParsingNodes(parsingNodes: ParsingNode[]) {
 		const tag: TagToken = tags[i];
 		const tagLength: TagLength = { open: tag.open.length, close: tag.close.length };
 		const continueAt: TagBound = [0, 0];
-		let openPos: TagBound = [-1, -1];
+		let openPos: TagBound;
 
 		while ((openPos = searchToken(parsingNodes, tag.open, continueAt))[0] > -1) {
 			openPos[1] += tagLength.open;

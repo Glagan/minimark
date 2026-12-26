@@ -1,10 +1,10 @@
 <script lang="ts">
 	import Highlight from 'svelte-highlight';
 	import json from 'svelte-highlight/languages/json';
-	import dark from 'svelte-highlight/styles/dark';
-	import textToNode, { type Node } from '$lib/Adapter';
-	import Minimark from '$lib/Minimark.svelte';
-	import '$lib/minimark.css';
+	import 'svelte-highlight/styles/dark.css';
+	import textToNode, { type Node } from '#lib/Adapter.ts';
+	import Minimark from '#lib/Minimark.svelte';
+	import '#lib/minimark.css';
 	import '../app.css';
 
 	const examples = {
@@ -22,8 +22,8 @@
 		text = examples[example as keyof typeof examples];
 	};
 
-	let codePreviewResult: Node[] = [];
-	let generationTime: number = 0;
+	let codePreviewResult: Node[];
+	let generationTime: number;
 	let text: string = 'Edit this text to see a live preview !';
 	$: {
 		const start = performance.now();
@@ -33,7 +33,6 @@
 </script>
 
 <svelte:head>
-	{@html dark}
 	<title>@glagan/minimark</title>
 </svelte:head>
 
@@ -72,7 +71,7 @@
 	</div>
 	<div class="mb-4">
 		<p class="text-sm">Click on an example to load it</p>
-		{#each Object.keys(examples) as example}
+		{#each Object.keys(examples) as example (example)}
 			<button on:click={showExample.bind(null, example)}>{example}</button>
 		{/each}
 	</div>
@@ -82,13 +81,12 @@
 		cols="30"
 		rows="6"
 		placeholder="Preview content"
-		bind:value={text}
-	/>
+		bind:value={text}></textarea>
 	<div class="overflow-hidden mt-4 p-4 border-2 border-gray-400 rounded-md bg-gray-600">
 		<Minimark {text} />
 	</div>
 	<div class="relative overflow-x-hidden mt-4 max-h-64 overflow-y-scroll rounded-md">
-		<div class="absolute top-1 right-1 px-1 py-0 text-sm rounded-sm border border-gray-400">
+		<div class="absolute top-1 right-1 px-1 py-0 text-sm rounded-xs border border-gray-400">
 			{generationTime}ms
 		</div>
 		<Highlight language={json} code={JSON.stringify(codePreviewResult, null, 4)} />
@@ -96,12 +94,14 @@
 </div>
 
 <style lang="postcss">
+	@reference "../app.css";
+
 	textarea {
-		@apply w-full transition focus:outline-none focus:border-blue-800 focus:ring focus:ring-blue-800 border border-gray-400 rounded-md p-1 text-gray-800;
+		@apply w-full bg-white transition focus:outline-hidden focus:border-blue-800 focus:ring-3 focus:ring-blue-800 border border-gray-400 rounded-md p-1 text-gray-800;
 	}
 
 	button {
-		@apply mt-2 mr-2 px-2 py-1 rounded-md border transition focus:outline-none focus:border-blue-800 focus:ring focus:ring-blue-800;
+		@apply cursor-pointer mt-2 mr-2 px-2 py-1 rounded-md border border-gray-200 transition focus:outline-hidden focus:border-blue-800 focus:ring-3 focus:ring-blue-800;
 	}
 
 	button:last-of-type {

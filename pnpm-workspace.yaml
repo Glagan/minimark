@@ -1,0 +1,4 @@
+engineStrict: true
+allowBuilds:
+  # Its postinstall only prints a message
+  svelte-preprocess: false

@@ -22,7 +22,7 @@
 	export let nodes: Node[];
 </script>
 
-{#each nodes as node}
+{#each nodes as node, index (index)}
 	{#if !('tag' in node)}
 		{#if node.textContent}{node.textContent}{/if}{#if node.childs && node.childs.length > 0}<svelte:self
 				nodes={node.childs}
