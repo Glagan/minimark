@@ -27,8 +27,9 @@
 	font-style: italic;
 }
 .mk .code {
-	font-family: SFMono-Regular, Menlo, 'Lucida Console', Monaco, Consolas, 'Liberation Mono',
-		'Courier New', monospace;
+	font-family:
+		SFMono-Regular, Menlo, 'Lucida Console', Monaco, Consolas, 'Liberation Mono', 'Courier New',
+		monospace;
 	padding: 0.1rem 0.2rem;
 	background-color: #333333;
 	color: #f7f7f7;
