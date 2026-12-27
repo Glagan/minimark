@@ -120,7 +120,7 @@ function transformParsingNodes(parsingNodes: ParsingNode[]) {
 						// -- and add it as a node after the new node
 						// -- handle empty string (end of the original string) and remove them
 						if (closePos[1] + tagLength.close < closingSubstring.length) {
-							parsingNodes[closePos[0]] = closingSubstring.slice(closePos[1] + tagLength.open);
+							parsingNodes[closePos[0]] = closingSubstring.slice(closePos[1] + tagLength.close);
 						} else {
 							parsingNodes.splice(closePos[0], 1);
 						}
