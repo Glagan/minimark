@@ -11,3 +11,6 @@ node_modules
 pnpm-lock.yaml
 package-lock.json
 yarn.lock
+
+# Prettier adds line breaks that would render as spaces with Svelte 4
+src/lib/MinimarkNode.svelte
