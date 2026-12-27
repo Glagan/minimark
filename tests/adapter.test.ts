@@ -401,3 +401,24 @@ describe('Simple examples', () => {
 		]);
 	});
 });
+
+describe('Closing token in a different node than the opening token', () => {
+	it.each([
+		{ name: 'h2', input: '## foo ``bar`` baz\nsome text', tag: 'h2' },
+		{ name: 'h1', input: '# foo ``bar`` baz\nsome text', tag: 'h1' },
+		{ name: 'image', input: '![foo ``bar`` baz]some text', tag: 'img' },
+		{ name: 'float-right', input: '>*>foo ``bar`` baz<some text', tag: 'span' }
+	])('should keep all the text after a $name', ({ input, tag }) => {
+		const result = textToNode(input);
+		expect(result).toHaveLength(2);
+		expect(result[0]).toMatchObject({
+			tag,
+			childs: [
+				{ textContent: 'foo ' },
+				{ tag: 'code', textContent: 'bar' },
+				{ textContent: ' baz' }
+			]
+		});
+		expect(result[1]).toEqual({ textContent: 'some text' });
+	});
+});
